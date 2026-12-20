@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<rect width="512" height="512" rx="112" fill="#103c2b"/>
+<circle cx="256" cy="256" r="190" fill="#d9ec55"/>
+<path d="M256 92 286 184 383 184 305 241 335 333 256 276 177 333 207 241 129 184 226 184Z" fill="#103c2b" opacity=".14"/>
+<text x="256" y="286" text-anchor="middle" font-family="Arial,sans-serif" font-size="150" font-weight="900" letter-spacing="-12" fill="#103c2b">GG</text>
+<path d="M128 360h256" stroke="#103c2b" stroke-width="18" stroke-linecap="round"/>
+</svg>
