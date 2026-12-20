@@ -1,0 +1,23 @@
+{
+  "name": "Groen-Geel Cricket Dashboard",
+  "short_name": "Groen-Geel",
+  "description": "Groen-Geel cricket season results and performance dashboard.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f3f6f1",
+  "theme_color": "#123d2b",
+  "categories": [
+    "sports",
+    "utilities"
+  ],
+  "icons": [
+    {
+      "src": "./icons/app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
