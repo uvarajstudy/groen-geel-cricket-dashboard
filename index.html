@@ -24,33 +24,68 @@ footer{max-width:1180px;margin:auto;padding:0 20px 30px;color:var(--muted);font-
 <button class="active" data-tab="overview">Overview</button><button data-tab="matches">Matches</button><button data-tab="standings">Standings</button><button data-tab="batting">Batting</button><button data-tab="bowling">Bowling</button><button data-tab="insights">Insights</button>
 </nav>
 <section id="overview">
-<div class="section-head"><div><h2>Season at a glance</h2><div class="muted">Groen-Geel cricket • Dashboard workspace</div></div><span class="pill">Data setup</span></div>
+<div class="section-head"><div><h2>Season at a glance</h2><div class="muted" id="overview-season">2026 • verified published results</div></div><span class="pill" id="overview-tag">Women's T20</span></div>
 <div class="grid">
-<div class="card"><div class="metric-label">Matches played</div><div class="metric">—</div><div class="muted">Awaiting verified results</div></div>
-<div class="card"><div class="metric-label">Wins</div><div class="metric">—</div><div class="muted">Awaiting verified results</div></div>
-<div class="card"><div class="metric-label">League position</div><div class="metric">—</div><div class="muted">Awaiting standings</div></div>
-<div class="card"><div class="metric-label">Top run scorer</div><div class="metric">—</div><div class="muted">Awaiting scorecards</div></div>
-<div class="card wide"><h3>Recent form</h3><div class="empty">Match-by-match form will appear here when verified scorecard data is connected.</div></div>
-<div class="card wide"><h3>Season performance</h3><div class="empty">Wins, losses, points and net run rate will be calculated from confirmed match records.</div></div>
+<div class="card"><div class="metric-label">Recorded matches</div><div class="metric" id="metric-played">6</div><div class="muted">Results found in published schedule</div></div>
+<div class="card"><div class="metric-label">Wins</div><div class="metric" id="metric-wins">2</div><div class="muted">From listed results</div></div>
+<div class="card"><div class="metric-label">Losses</div><div class="metric" id="metric-losses">4</div><div class="muted">From listed results</div></div>
+<div class="card"><div class="metric-label">Runs scored</div><div class="metric" id="metric-runs">589</div><div class="muted">Across recorded innings</div></div>
+<div class="card wide"><h3>Recent results</h3><div id="recent-results" class="table-wrap"></div></div>
+<div class="card wide"><h3>Season snapshot</h3><div id="season-snapshot" class="muted">Groen Geel's women's side has 2 wins and 4 losses in the six published T20 results listed below.</div></div>
 </div>
-<div class="notice"><strong>Data integrity:</strong> No match results or player statistics are invented. The dashboard is ready for verified KNCB/club scorecard data; unavailable figures are shown as dashes.</div>
+<div class="notice"><strong>Data note:</strong> Match results are from published KNCB competition listings. Batting and bowling player-level statistics are not included in those summary listings, so individual leaderboards will remain unfilled until detailed scorecards are available.</div>
 </section>
-<section id="matches" hidden><div class="section-head"><div><h2>Matches & scorecards</h2><div class="muted">Fixtures, results and innings details</div></div></div><div class="card table-wrap"><table class="table"><thead><tr><th>Date</th><th>Opponent</th><th>Competition</th><th>Venue</th><th>Result</th></tr></thead><tbody><tr><td colspan="5" class="muted">No verified match records loaded yet.</td></tr></tbody></table></div></section>
-<section id="standings" hidden><div class="section-head"><div><h2>League standings</h2><div class="muted">Points table and net run rate</div></div></div><div class="card table-wrap"><table class="table"><thead><tr><th>Pos</th><th>Team</th><th>Played</th><th>Won</th><th>Lost</th><th>Pts</th><th>NRR</th></tr></thead><tbody><tr><td colspan="7" class="muted">Official competition table not connected yet.</td></tr></tbody></table></div></section>
-<section id="batting" hidden><div class="section-head"><div><h2>Batting leaderboard</h2><div class="muted">Runs, average, strike rate and highest score</div></div></div><div class="card table-wrap"><table class="table"><thead><tr><th>Player</th><th>Matches</th><th>Runs</th><th>Average</th><th>Strike rate</th><th>High score</th></tr></thead><tbody><tr><td colspan="6" class="muted">Player batting scorecards not loaded yet.</td></tr></tbody></table></div></section>
-<section id="bowling" hidden><div class="section-head"><div><h2>Bowling leaderboard</h2><div class="muted">Wickets, economy, average and best figures</div></div></div><div class="card table-wrap"><table class="table"><thead><tr><th>Player</th><th>Matches</th><th>Overs</th><th>Wickets</th><th>Economy</th><th>Best</th></tr></thead><tbody><tr><td colspan="6" class="muted">Player bowling scorecards not loaded yet.</td></tr></tbody></table></div></section>
-<section id="insights" hidden><div class="section-head"><div><h2>Team insights</h2><div class="muted">Performance trends and match analysis</div></div></div><div class="grid"><div class="card wide"><h3>Batting trends</h3><div class="empty">Run-rate and partnership analysis will appear after scorecards are added.</div></div><div class="card wide"><h3>Bowling trends</h3><div class="empty">Wicket phases and economy analysis will appear after scorecards are added.</div></div></div></section>
+<section id="matches" hidden><div class="section-head"><div><h2>Matches & results</h2><div class="muted">Published 2026 match summaries for selected team</div></div></div><div class="card table-wrap"><table class="table"><thead><tr><th>Date</th><th>Opponent</th><th>Competition</th><th>Score</th><th>Result</th></tr></thead><tbody id="matches-body"></tbody></table></div><p class="muted">Source: <a href="https://sportsevents24.com/tournament/82464/cricket-netherlands-kncb-inspire-women-s-t20-topklasse-2026" target="_blank" rel="noopener">KNCB Inspire Women's T20 Topklasse 2026</a> and <a href="https://sportsevents24.com/tournament/3006/cricket-netherlands-kncb-zami-2026" target="_blank" rel="noopener">KNCB ZAMI 2026</a>.</p></section>
+<section id="standings" hidden><div class="section-head"><div><h2>Standings & competition context</h2><div class="muted">Competition position is not stated in the result excerpts currently verified</div></div></div><div class="card"><div class="empty">The published match summaries provide individual results but not a verified Groen Geel points-table position. Open the official <a href="https://matchcentre.kncb.nl/matches/" target="_blank" rel="noopener">KNCB Match Centre</a> for the current competition ladder.</div></div></section>
+<section id="batting" hidden><div class="section-head"><div><h2>Batting leaderboard</h2><div class="muted">Runs, average, strike rate and highest score</div></div></div><div class="card"><div class="empty">Player-by-player batting figures are not present in the accessible published match summaries. No individual runs or averages have been invented. Detailed scorecards: <a href="https://matchcentre.kncb.nl/matches/" target="_blank" rel="noopener">KNCB Match Centre</a>.</div></div></section>
+<section id="bowling" hidden><div class="section-head"><div><h2>Bowling leaderboard</h2><div class="muted">Wickets, economy, average and best figures</div></div></div><div class="card"><div class="empty">Player-by-player bowling figures are not present in the accessible published match summaries. No individual wickets or economy figures have been invented. Detailed scorecards: <a href="https://matchcentre.kncb.nl/matches/" target="_blank" rel="noopener">KNCB Match Centre</a>.</div></div></section>
+<section id="insights" hidden><div class="section-head"><div><h2>Team insights</h2><div class="muted">Summary analysis from verified team innings</div></div></div><div class="grid"><div class="card wide"><h3>Scoring</h3><div id="insight-scoring" class="muted">Summary score data appears here for selected team.</div></div><div class="card wide"><h3>Results pattern</h3><div id="insight-results" class="muted">Win/loss summary appears here for selected team.</div></div></div></section>
 </main>
 <footer>Groen-Geel Cricket Dashboard · Built for club performance tracking · Statistics are displayed only when supported by verified records.</footer>
 <script>
+const seasonData={
+ men:{
+  label:"Men's cricket · ZA 1 (ZAMI)",competition:"KNCB ZAMI 2026",
+  matches:[
+   ["09 May 2026","Hermes-DVS ZA 1","Groen Geel 150/3 · Hermes-DVS 149/8","Won"],
+   ["04 Jul 2026","HCC ZA 1","Groen Geel 117/3 · HCC 116","Won"],
+   ["25 Jul 2026","VRA ZA 1","Groen Geel 222/7 · VRA 97","Won"],
+   ["01 Aug 2026","VCC ZA 1","VCC 225 · Groen Geel 204","Lost"],
+   ["22 Aug 2026","Wanderers ZA 1","Groen Geel 81/0 · Wanderers 79","Won"]
+  ]
+ },
+ women:{
+  label:"Women's cricket · Inspire T20 Topklasse",competition:"KNCB Inspire Women's T20 Topklasse 2026",
+  matches:[
+   ["02 May 2026","Cricket Combinatie Brabant","Groen Geel 127/3 · CCB 107/6","Won"],
+   ["23 May 2026","VRA","VRA 136/8 · Groen Geel 62/4","Lost"],
+   ["06 Jun 2026","Cricket Combinatie Brabant","CCB 133/4 · Groen Geel 98/2","Lost"],
+   ["13 Jun 2026","Ajax","Ajax 101/1 · Groen Geel 100/6","Lost"],
+   ["20 Jun 2026","VRA","VRA 115/3 · Groen Geel 114/8","Lost"],
+   ["04 Jul 2026","Excelsior'20","Groen Geel 88/0 · Excelsior'20 87/3","Won"]
+  ]
+ }
+};
+function renderTeam(key){
+ const data=seasonData[key], wins=data.matches.filter(m=>m[3]==="Won").length, losses=data.matches.length-wins;
+ document.getElementById('selected-team').textContent=key==="men"?"Men's cricket":"Women's cricket";
+ document.getElementById('overview-season').textContent="2026 • "+data.competition;
+ document.getElementById('overview-tag').textContent=key==="men"?"Men's ZA 1":"Women's T20";
+ document.getElementById('metric-played').textContent=data.matches.length;
+ document.getElementById('metric-wins').textContent=wins;
+ document.getElementById('metric-losses').textContent=losses;
+ const totalRuns=data.matches.reduce((sum,m)=>{const nums=m[2].match(/(?:Groen Geel) (\d+)/g)||[];return sum+nums.reduce((a,x)=>a+Number(x.match(/(\d+)/)[1]),0)},0);
+ document.getElementById('metric-runs').textContent=totalRuns||"—";
+ const rows=data.matches.slice().reverse().slice(0,4).map(m=>'<tr><td>'+m[0]+'</td><td>'+m[1]+'</td><td>'+m[2]+'</td><td><span class="pill">'+m[3]+'</span></td></tr>').join('');
+ document.getElementById('recent-results').innerHTML='<table class="table"><thead><tr><th>Date</th><th>Opponent</th><th>Score summary</th><th>Result</th></tr></thead><tbody>'+rows+'</tbody></table>';
+ document.getElementById('matches-body').innerHTML=data.matches.map(m=>'<tr><td>'+m[0]+'</td><td>'+m[1]+'</td><td>'+data.competition+'</td><td>'+m[2]+'</td><td><span class="pill">'+m[3]+'</span></td></tr>').join('');
+ document.getElementById('season-snapshot').textContent=data.label+": "+wins+" wins and "+losses+" losses across "+data.matches.length+" published results. These are the records currently verified for this dashboard, not necessarily a complete season tally.";
+ document.getElementById('insight-scoring').textContent="Team innings scores are shown in the match table. Player-level batting details require the full scorecards.";
+ document.getElementById('insight-results').textContent=wins+" wins · "+losses+" losses from "+data.matches.length+" listed results. The sample may not include every match in the season.";
+}
 document.querySelectorAll('.nav button').forEach(button=>button.addEventListener('click',()=>{document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));button.classList.add('active');document.querySelectorAll('main section').forEach(s=>s.hidden=s.id!==button.dataset.tab)}));
 const teamButtons=document.querySelectorAll('.team-picker button');
-teamButtons.forEach(button=>button.addEventListener('click',()=>{
-  teamButtons.forEach(b=>{b.classList.toggle('active',b===button);b.setAttribute('aria-pressed',String(b===button));});
-  const label=button.dataset.team==='men'?"Men's cricket":"Women's cricket";
-  document.getElementById('selected-team').textContent=label;
-  document.title="Groen-Geel "+label+" Dashboard";
-  document.body.dataset.team=button.dataset.team;
-}));
+teamButtons.forEach(button=>button.addEventListener('click',()=>{teamButtons.forEach(b=>{b.classList.toggle('active',b===button);b.setAttribute('aria-pressed',String(b===button));});document.title="Groen-Geel "+(button.dataset.team==="men"?"Men's":"Women's")+" Cricket Dashboard";renderTeam(button.dataset.team);}));
+renderTeam('men');
 </script>
 </body></html>
