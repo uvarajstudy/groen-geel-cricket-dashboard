@@ -110,5 +110,8 @@ document.querySelector(".heading .pill").textContent=matches.length+" match reco
 document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".nav button").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".section").forEach(s=>s.classList.toggle("active",s.id===b.dataset.tab));window.scrollTo({top:document.querySelector(".shell").offsetTop-8,behavior:"smooth"});}));
 ["matchSearch","resultFilter","sortOrder"].forEach(id=>$(id).addEventListener(id==="matchSearch"?"input":"change",()=>{}));
 $("teamSelect").addEventListener("change",e=>renderDashboard(e.target.value));
+$("matchList").addEventListener("click",e=>{const card=e.target.closest(".match");if(card)card.classList.toggle("open");});
+function filterMatchCards(){const q=$("matchSearch").value.trim().toLowerCase(),f=$("resultFilter").value;document.querySelectorAll("#matchList .match").forEach(card=>{const result=card.querySelector(".pill").textContent;const text=card.textContent.toLowerCase();card.style.display=(!q||text.includes(q))&&(f==="all"||result===f)?"":"none";});}
+$("matchSearch").addEventListener("input",filterMatchCards);$("resultFilter").addEventListener("change",filterMatchCards);
 renderDashboard("ZA 1");
 </script></body></html>
