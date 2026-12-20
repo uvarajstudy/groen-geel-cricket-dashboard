@@ -24,6 +24,12 @@ button,input,select{font:inherit}a{color:var(--green);font-weight:650;text-decor
 @media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.span4{grid-column:span 2}.match-main{grid-template-columns:78px 1fr 1.2fr 72px}.result-strip{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){.hero{padding:19px 15px 23px}.topline{align-items:flex-start}.crest{width:44px;height:44px}.season-chip{font-size:10px;padding:7px 9px}.hero-bottom{display:block;margin-top:22px}.hero-actions{margin-top:15px}.shell{padding:15px 12px 40px}.grid{gap:9px}.card{padding:13px;border-radius:14px}.kpi{min-height:108px}.kpi-value{font-size:29px}.heading h2{font-size:19px}.match-main{grid-template-columns:1fr auto;gap:5px 10px;padding:12px}.match-date{grid-column:1}.match-opponent{grid-column:1}.match-score{grid-column:1}.match-outcome{grid-column:2;grid-row:1/4}.match-detail-grid{grid-template-columns:1fr}.barrow{grid-template-columns:84px 1fr 45px}.span2{grid-column:span 2}}
 </style>
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Groen-Geel">
+<link rel="apple-touch-icon" href="./icons/app-icon.svg">
+<link rel="icon" type="image/svg+xml" href="./icons/app-icon.svg">
 </head>
 <body>
 <header class="hero"><div class="topline"><div class="brand"><div class="crest">GG</div><div><div class="eyebrow">Club cricket · The Hague</div><h1>Groen-Geel Cricket</h1><div class="subtitle">Men's first team · Season performance centre</div></div></div><select id="teamSelect" class="season-chip" aria-label="Select Groen-Geel team"><option value="ZA 1">Groen-Geel ZA 1</option><option value="ZA 2">Groen-Geel ZA 2</option></select></div>
@@ -110,4 +116,7 @@ $("matchList").addEventListener("click",e=>{const card=e.target.closest(".match"
 function filterMatchCards(){const q=$("matchSearch").value.trim().toLowerCase(),f=$("resultFilter").value;document.querySelectorAll("#matchList .match").forEach(card=>{const result=card.querySelector(".pill").textContent;const text=card.textContent.toLowerCase();card.style.display=(!q||text.includes(q))&&(f==="all"||result===f)?"":"none";});}
 $("matchSearch").addEventListener("input",filterMatchCards);$("resultFilter").addEventListener("change",filterMatchCards);
 renderDashboard("ZA 1");
-</script></body></html>
+</script><script>
+if ("serviceWorker" in navigator) { window.addEventListener("load", () => navigator.serviceWorker.register("./service-worker.js").catch(err => console.warn("PWA setup:", err))); }
+</script>
+</body></html>
