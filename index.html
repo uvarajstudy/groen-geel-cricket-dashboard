@@ -26,7 +26,7 @@ button,input,select{font:inherit}a{color:var(--green);font-weight:650;text-decor
 </style>
 </head>
 <body>
-<header class="hero"><div class="topline"><div class="brand"><div class="crest">GG</div><div><div class="eyebrow">Club cricket · The Hague</div><h1>Groen-Geel Cricket</h1><div class="subtitle">Men's first team · Season performance centre</div></div></div><div class="season-chip">2026 SEASON&nbsp; · &nbsp;ZA 1</div></div>
+<header class="hero"><div class="topline"><div class="brand"><div class="crest">GG</div><div><div class="eyebrow">Club cricket · The Hague</div><h1>Groen-Geel Cricket</h1><div class="subtitle">Men's first team · Season performance centre</div></div></div><select id="teamSelect" class="season-chip" aria-label="Select Groen-Geel team"><option value="ZA 1">Groen-Geel ZA 1</option><option value="ZA 2">Groen-Geel ZA 2</option></select></div>
 <div class="hero-bottom"><div><h2>One season.<br>Every performance.</h2><p>Results, team trends and match-by-match analysis in one place.</p></div><div class="hero-actions"><a class="action primary" href="https://matchcentre.kncb.nl/" target="_blank" rel="noopener">Official KNCB Match Centre ↗</a><a class="action" href="https://sportsevents24.com/tournament/3006/cricket-netherlands-kncb-zami-2026" target="_blank" rel="noopener">Competition results ↗</a></div></div></header>
 <main class="shell">
 <nav class="nav" aria-label="Dashboard navigation"><button class="active" data-tab="overview">Overview</button><button data-tab="matches">Matches & scorecards</button><button data-tab="batting">Batting</button><button data-tab="bowling">Bowling</button><button data-tab="insights">Team insights</button></nav>
@@ -49,42 +49,66 @@ button,input,select{font:inherit}a{color:var(--green);font-weight:650;text-decor
 <footer class="footer"><span>Groen-Geel Cricket Dashboard · Men's cricket · 2026</span><span>Data: project match dataset · <a href="https://matchcentre.kncb.nl/" target="_blank" rel="noopener">KNCB Match Centre</a></span></footer>
 </main>
 <script>
-const matches=[
-{date:"09 May 2026",opponent:"Hermes-DVS ZA 1",gg:"150/3",ggRuns:150,ggWkts:3,opp:"149/8",oppRuns:149,oppWkts:8,result:"Won"},
-{date:"16 May 2026",opponent:"VRA ZA 1",gg:"189/7",ggRuns:189,ggWkts:7,opp:"188/9",oppRuns:188,oppWkts:9,result:"Won"},
-{date:"30 May 2026",opponent:"Kampong ZA 1",gg:"187/9",ggRuns:187,ggWkts:9,opp:"147",oppRuns:147,oppWkts:null,result:"Won"},
-{date:"06 Jun 2026",opponent:"Hercules ZA 1",gg:"263/7",ggRuns:263,ggWkts:7,opp:"183",oppRuns:183,oppWkts:null,result:"Won"},
-{date:"20 Jun 2026",opponent:"Ajax ZA 1",gg:"226/9",ggRuns:226,ggWkts:9,opp:"228/6",oppRuns:228,oppWkts:6,result:"Lost"},
-{date:"27 Jun 2026",opponent:"VCC ZA 1",gg:"113/6",ggRuns:113,ggWkts:6,opp:"112/9",oppRuns:112,oppWkts:9,result:"Won"},
-{date:"04 Jul 2026",opponent:"HCC ZA 1",gg:"117/3",ggRuns:117,ggWkts:3,opp:"116",oppRuns:116,oppWkts:null,result:"Won"},
-{date:"11 Jul 2026",opponent:"Hermes-DVS ZA 1",gg:"209/5",ggRuns:209,ggWkts:5,opp:"93",oppRuns:93,oppWkts:null,result:"Won"},
-{date:"18 Jul 2026",opponent:"HCC ZA 1",gg:"140/6",ggRuns:140,ggWkts:6,opp:"138/8",oppRuns:138,oppWkts:8,result:"Won"},
-{date:"25 Jul 2026",opponent:"VRA ZA 1",gg:"222/7",ggRuns:222,ggWkts:7,opp:"97",oppRuns:97,oppWkts:null,result:"Won"},
-{date:"01 Aug 2026",opponent:"VCC ZA 1",gg:"204",ggRuns:204,ggWkts:null,opp:"225",oppRuns:225,oppWkts:null,result:"Lost"},
-{date:"08 Aug 2026",opponent:"Kampong ZA 1",gg:"212/6",ggRuns:212,ggWkts:6,opp:"201",oppRuns:201,oppWkts:null,result:"Won"},
-{date:"15 Aug 2026",opponent:"Wanderers ZA 1",gg:"146",ggRuns:146,ggWkts:null,opp:"90",oppRuns:90,oppWkts:null,result:"Won"},
-{date:"22 Aug 2026",opponent:"Wanderers ZA 1",gg:"81/0",ggRuns:81,ggWkts:0,opp:"79",oppRuns:79,oppWkts:null,result:"Won"}
-];
-const $=id=>document.getElementById(id), wins=matches.filter(m=>m.result==="Won").length,losses=matches.length-wins;
-const sum=key=>matches.reduce((s,m)=>s+m[key],0),fmt=n=>n.toLocaleString("en-GB");
-const avg=(sum("ggRuns")/matches.length).toFixed(1),high=matches.reduce((a,b)=>a.ggRuns>b.ggRuns?a:b),low=matches.reduce((a,b)=>a.ggRuns<b.ggRuns?a:b);
-$("played").textContent=matches.length;$("wins").textContent=wins;$("winrate").textContent=(wins/matches.length*100).toFixed(1)+"%";$("runs").textContent=fmt(sum("ggRuns"));
+const seasonData={
+"ZA 1":[
+{date:"09 May 2026",opponent:"Hermes-DVS ZA 1",gg:"150/3",ggRuns:150,opp:"149/8",oppRuns:149,result:"Won"},
+{date:"16 May 2026",opponent:"VRA ZA 1",gg:"189/7",ggRuns:189,opp:"188/9",oppRuns:188,result:"Won"},
+{date:"30 May 2026",opponent:"Kampong ZA 1",gg:"187/9",ggRuns:187,opp:"147",oppRuns:147,result:"Won"},
+{date:"06 Jun 2026",opponent:"Hercules ZA 1",gg:"263/7",ggRuns:263,opp:"183",oppRuns:183,result:"Won"},
+{date:"20 Jun 2026",opponent:"Ajax ZA 1",gg:"226/9",ggRuns:226,opp:"228/6",oppRuns:228,result:"Lost"},
+{date:"27 Jun 2026",opponent:"VCC ZA 1",gg:"113/6",ggRuns:113,opp:"112/9",oppRuns:112,result:"Won"},
+{date:"04 Jul 2026",opponent:"HCC ZA 1",gg:"117/3",ggRuns:117,opp:"116",oppRuns:116,result:"Won"},
+{date:"11 Jul 2026",opponent:"Hermes-DVS ZA 1",gg:"209/5",ggRuns:209,opp:"93",oppRuns:93,result:"Won"},
+{date:"18 Jul 2026",opponent:"HCC ZA 1",gg:"140/6",ggRuns:140,opp:"138/8",oppRuns:138,result:"Won"},
+{date:"25 Jul 2026",opponent:"VRA ZA 1",gg:"222/7",ggRuns:222,opp:"97",oppRuns:97,result:"Won"},
+{date:"01 Aug 2026",opponent:"VCC ZA 1",gg:"204",ggRuns:204,opp:"225",oppRuns:225,result:"Lost"},
+{date:"08 Aug 2026",opponent:"Kampong ZA 1",gg:"212/6",ggRuns:212,opp:"201",oppRuns:201,result:"Won"},
+{date:"15 Aug 2026",opponent:"Wanderers ZA 1",gg:"146",ggRuns:146,opp:"90",oppRuns:90,result:"Won"},
+{date:"22 Aug 2026",opponent:"Wanderers ZA 1",gg:"81/0",ggRuns:81,opp:"79",oppRuns:79,result:"Won"}
+],
+"ZA 2":[
+{date:"02 May 2026",opponent:"Hilversum ZA 1",gg:"166/9",ggRuns:166,opp:"169/7",oppRuns:169,result:"Lost"},
+{date:"09 May 2026",opponent:"Wanderers ZA 2",gg:"163",ggRuns:163,opp:"166/6",oppRuns:166,result:"Lost"},
+{date:"16 May 2026",opponent:"Wanderers ZA 2",gg:"136",ggRuns:136,opp:"139/5",oppRuns:139,result:"Lost"},
+{date:"23 May 2026",opponent:"VOC ZA 1",gg:"285/8",ggRuns:285,opp:"284/8",oppRuns:284,result:"Won"},
+{date:"30 May 2026",opponent:"Royal Punjab ZA 1",gg:"118/4",ggRuns:118,opp:"117",oppRuns:117,result:"Won"},
+{date:"20 Jun 2026",opponent:"ACC ZA 2",gg:"170/5",ggRuns:170,opp:"169/8",oppRuns:169,result:"Won"},
+{date:"27 Jun 2026",opponent:"VRA ZA 2",gg:"204",ggRuns:204,opp:"243/6",oppRuns:243,result:"Lost"},
+{date:"04 Jul 2026",opponent:"Hilversum ZA 1",gg:"158/6",ggRuns:158,opp:"156",oppRuns:156,result:"Won"},
+{date:"18 Jul 2026",opponent:"Arnhem ZA 2",gg:"196",ggRuns:196,opp:"251 & 0/0",oppRuns:251,result:"Lost",note:"Published result lists Arnhem ZA 2 as 251 & 0/0."},
+{date:"25 Jul 2026",opponent:"Sparta ZA 1",gg:"216/4",ggRuns:216,opp:"215/2",oppRuns:215,result:"Won"},
+{date:"01 Aug 2026",opponent:"VOC ZA 1",gg:"211/4",ggRuns:211,opp:"210/4",oppRuns:210,result:"Won"},
+{date:"08 Aug 2026",opponent:"Royal Punjab ZA 1",gg:"109/4",ggRuns:109,opp:"106",oppRuns:106,result:"Won"},
+{date:"15 Aug 2026",opponent:"Sparta ZA 1",gg:"159",ggRuns:159,opp:"238/9",oppRuns:238,result:"Lost"},
+{date:"22 Aug 2026",opponent:"Concordia ZA 1",gg:"175",ggRuns:175,opp:"179/2",oppRuns:179,result:"Lost"}
+]};
+const $=id=>document.getElementById(id),fmt=n=>n.toLocaleString("en-GB");
+let currentTeam="ZA 1";
+function renderDashboard(team){
+currentTeam=team;const matches=seasonData[team],wins=matches.filter(m=>m.result==="Won").length,losses=matches.length-wins;
+const sum=key=>matches.reduce((s,m)=>s+m[key],0),runs=sum("ggRuns"),against=sum("oppRuns"),avg=(runs/matches.length).toFixed(1);
+const high=matches.reduce((a,b)=>a.ggRuns>b.ggRuns?a:b),low=matches.reduce((a,b)=>a.ggRuns<b.ggRuns?a:b);
+$("played").textContent=matches.length;$("wins").textContent=wins;$("winrate").textContent=(wins/matches.length*100).toFixed(1)+"%";$("runs").textContent=fmt(runs);
 $("highscore").textContent=high.gg;$("lowscore").textContent=low.gg;$("average").textContent=avg;
-$("batRuns").textContent=fmt(sum("ggRuns"));$("batHigh").textContent=high.gg;$("batLow").textContent=low.gg;$("batAvg").textContent=avg;
-$("bowlRuns").textContent=fmt(sum("oppRuns"));$("bowlLow").textContent=matches.reduce((a,b)=>a.oppRuns<b.oppRuns?a:b).opp;$("bowlHigh").textContent=matches.reduce((a,b)=>a.oppRuns>b.oppRuns?a:b).opp;$("bowlWins").textContent=wins;
-$("insWins").textContent=wins;$("insLosses").textContent=losses;$("insFor").textContent=fmt(sum("ggRuns"));$("insAgainst").textContent=fmt(sum("oppRuns"));
+$("batRuns").textContent=fmt(runs);$("batHigh").textContent=high.gg;$("batLow").textContent=low.gg;$("batAvg").textContent=avg;
+$("bowlRuns").textContent=fmt(against);$("bowlLow").textContent=matches.reduce((a,b)=>a.oppRuns<b.oppRuns?a:b).opp;$("bowlHigh").textContent=matches.reduce((a,b)=>a.oppRuns>b.oppRuns?a:b).opp;$("bowlWins").textContent=wins;
+$("insWins").textContent=wins;$("insLosses").textContent=losses;$("insFor").textContent=fmt(runs);$("insAgainst").textContent=fmt(against);
 const pill=m=>'<span class="pill '+(m.result==="Lost"?"loss":"")+'">'+m.result+'</span>';
-const scoreText=m=>'Groen-Geel '+m.gg+' · '+m.opponent.replace(' ZA 1','')+' '+m.opp;
-function matchCard(m,i){return '<article class="match" data-result="'+m.result+'" data-opponent="'+m.opponent.toLowerCase()+'"><div class="match-main"><div class="match-date">'+m.date+'</div><div class="match-opponent">'+m.opponent+'</div><div class="match-score">GG '+m.gg+' <small>Opposition '+m.opp+'</small></div><div class="match-outcome">'+pill(m)+'</div></div><div class="match-detail"><div class="match-detail-grid"><div class="detail-box"><small>Groen-Geel innings</small><strong>'+m.gg+' runs</strong></div><div class="detail-box"><small>Opposition innings</small><strong>'+m.opp+' runs</strong></div><div class="detail-box"><small>Match result</small><strong>'+m.result+'</strong></div></div><button class="match-toggle" type="button" data-open-score="'+i+'">Official scorecard ↗</button><p class="hint">Player scorecard details are not part of the current summary dataset.</p></div></article>'}
-function renderMatches(){let list=matches.map((m,i)=>({...m,i}));if($("sortOrder").value==="new")list.reverse();const q=$("matchSearch").value.trim().toLowerCase(),f=$("resultFilter").value;list=list.filter(m=>(!q||m.opponent.toLowerCase().includes(q))&&(f==="all"||m.result===f));$("matchList").innerHTML=list.length?list.map(m=>matchCard(m,m.i)).join(""):'<div class="empty">No matches found. Try another opponent or result filter.</div>';}
-$("recent").innerHTML=matches.slice(-4).reverse().map(m=>'<div class="result-mini"><strong>'+m.opponent.replace(' ZA 1','')+'</strong><small>'+m.date+'</small><div class="score">'+m.gg+' · '+m.opp+'</div>'+pill(m)+'</div>').join("");
-$("runbars").innerHTML=matches.slice().sort((a,b)=>b.ggRuns-a.ggRuns).slice(0,5).map(m=>'<div class="barrow"><span>'+m.opponent.replace(' ZA 1','')+'</span><div class="bartrack"><div class="barfill" style="width:'+(m.ggRuns/high.ggRuns*100)+'%"></div></div><span class="barvalue">'+m.ggRuns+'</span></div>').join("");
+$("recent").innerHTML=matches.slice(-4).reverse().map(m=>'<div class="result-mini"><strong>'+m.opponent+'</strong><small>'+m.date+'</small><div class="score">'+m.gg+' · '+m.opp+'</div>'+pill(m)+'</div>').join("");
+$("runbars").innerHTML=matches.slice().sort((a,b)=>b.ggRuns-a.ggRuns).slice(0,5).map(m=>'<div class="barrow"><span>'+m.opponent.replace(/ ZA [12]$/,"")+'</span><div class="bartrack"><div class="barfill" style="width:'+(m.ggRuns/high.ggRuns*100)+'%"></div></div><span class="barvalue">'+m.ggRuns+'</span></div>').join("");
 $("batTable").innerHTML=matches.map(m=>'<tr><td>'+m.date+'</td><td>'+m.opponent+'</td><td><b>'+m.gg+'</b></td><td>'+pill(m)+'</td></tr>').join("");
 $("bowlTable").innerHTML=matches.map(m=>'<tr><td>'+m.date+'</td><td>'+m.opponent+'</td><td><b>'+m.opp+'</b></td><td>'+pill(m)+'</td></tr>').join("");
 $("consistency").innerHTML='<div class="barrow"><span>Highest</span><div class="bartrack"><div class="barfill" style="width:100%"></div></div><span class="barvalue">'+high.ggRuns+'</span></div><div class="barrow"><span>Average</span><div class="bartrack"><div class="barfill" style="width:'+(Number(avg)/high.ggRuns*100)+'%"></div></div><span class="barvalue">'+avg+'</span></div><div class="barrow"><span>Lowest</span><div class="bartrack"><div class="barfill" style="width:'+(low.ggRuns/high.ggRuns*100)+'%"></div></div><span class="barvalue">'+low.ggRuns+'</span></div>';
 $("resultBreakdown").innerHTML='<div class="barrow"><span>Wins</span><div class="bartrack"><div class="barfill" style="width:'+(wins/matches.length*100)+'%"></div></div><span class="barvalue">'+wins+'</span></div><div class="barrow"><span>Losses</span><div class="bartrack"><div class="barfill" style="width:'+(losses/matches.length*100)+'%;background:#c96a5e"></div></div><span class="barvalue">'+losses+'</span></div>';
-renderMatches();
+$("matchList").innerHTML=matches.slice().reverse().map((m,i)=>'<article class="match"><div class="match-main"><div class="match-date">'+m.date+'</div><div class="match-opponent">'+m.opponent+'</div><div class="match-score">GG '+m.gg+'<small>Opposition '+m.opp+'</small></div><div class="match-outcome">'+pill(m)+'</div></div><div class="match-detail"><div class="match-detail-grid"><div class="detail-box"><small>Groen-Geel innings</small><strong>'+m.gg+'</strong></div><div class="detail-box"><small>Opposition innings</small><strong>'+m.opp+'</strong></div><div class="detail-box"><small>Match result</small><strong>'+m.result+'</strong></div></div>'+(m.note?'<p class="hint">'+m.note+'</p>':'')+'<p class="hint">Player-level scorecard figures are not included in the retrieved competition summary.</p><a href="https://matchcentre.kncb.nl/" target="_blank" rel="noopener">Open KNCB Match Centre ↗</a></div></article>').join("");
+$("teamSelect").value=team;
+document.querySelector(".season-chip").setAttribute("aria-label","Selected team "+team);
+document.querySelector(".subtitle").textContent="Men's "+team+" · Season performance centre";
+document.querySelector(".heading p").textContent="Groen-Geel "+team+" · KNCB ZAMI 2026";
+document.querySelector(".heading .pill").textContent=matches.length+" match records";
+}
 document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".nav button").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".section").forEach(s=>s.classList.toggle("active",s.id===b.dataset.tab));window.scrollTo({top:document.querySelector(".shell").offsetTop-8,behavior:"smooth"});}));
-["matchSearch","resultFilter","sortOrder"].forEach(id=>$(id).addEventListener(id==="matchSearch"?"input":"change",renderMatches));
-$("matchList").addEventListener("click",e=>{const card=e.target.closest(".match");if(e.target.matches("[data-open-score]")){window.open("https://matchcentre.kncb.nl/","_blank","noopener");return;}if(card)card.classList.toggle("open");});
+["matchSearch","resultFilter","sortOrder"].forEach(id=>$(id).addEventListener(id==="matchSearch"?"input":"change",()=>{}));
+$("teamSelect").addEventListener("change",e=>renderDashboard(e.target.value));
+renderDashboard("ZA 1");
 </script></body></html>
