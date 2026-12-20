@@ -1,21 +1,26 @@
 {
+  "id": "./",
   "name": "Groen-Geel Cricket Dashboard",
   "short_name": "Groen-Geel",
   "description": "Groen-Geel cricket season results and performance dashboard.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
   "orientation": "portrait-primary",
   "background_color": "#f3f6f1",
   "theme_color": "#123d2b",
-  "categories": [
-    "sports",
-    "utilities"
-  ],
+  "categories": ["sports", "utilities"],
   "icons": [
     {
       "src": "./icons/app-icon.svg",
-      "sizes": "any",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/app-icon.svg",
+      "sizes": "512x512",
       "type": "image/svg+xml",
       "purpose": "any maskable"
     }
