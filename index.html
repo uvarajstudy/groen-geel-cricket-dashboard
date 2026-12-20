@@ -43,7 +43,19 @@ footer{max-width:1180px;margin:auto;padding:0 20px 30px;color:var(--muted);font-
 </main>
 <footer>Groen-Geel Cricket Dashboard · Built for club performance tracking · Statistics are displayed only when supported by verified records.</footer>
 <script>
-const seasonData={men:{label:"Men's cricket · ZA 1 (ZAMI)",competition:"KNCB ZAMI 2026",matches:[["09 May 2026","Hermes-DVS ZA 1","Groen Geel 150/3 · Hermes-DVS 149/8","Won"],["04 Jul 2026","HCC ZA 1","Groen Geel 117/3 · HCC 116","Won"],["25 Jul 2026","VRA ZA 1","Groen Geel 222/7 · VRA 97","Won"],["01 Aug 2026","VCC ZA 1","VCC 225 · Groen Geel 204","Lost"],["22 Aug 2026","Wanderers ZA 1","Groen Geel 81/0 · Wanderers 79","Won"]]}};
+const seasonData={men:{label:"Men's cricket · ZA 1 (ZAMI)",competition:"KNCB ZAMI 2026",matches:[
+ ["16 May 2026","VRA ZA 1","Groen Geel 189/7 · VRA 188/9","Won"],
+ ["30 May 2026","Kampong ZA 1","Groen Geel 187/9 · Kampong 147","Won"],
+ ["06 Jun 2026","Hercules ZA 1","Groen Geel 263/7 · Hercules 183","Won"],
+ ["20 Jun 2026","Ajax ZA 1","Groen Geel 226/9 · Ajax 228/6","Lost"],
+ ["27 Jun 2026","VCC ZA 1","Groen Geel 113/6 · VCC 112/9","Won"],
+ ["11 Jul 2026","Hermes-DVS ZA 1","Groen Geel 209/5 · Hermes-DVS 93","Won"],
+ ["25 Jul 2026","VRA ZA 1","Groen Geel 222/7 · VRA 97","Won"],
+ ["01 Aug 2026","VCC ZA 1","Groen Geel 204 · VCC 225","Lost"],
+ ["08 Aug 2026","Kampong ZA 1","Groen Geel 212/6 · Kampong 201","Won"],
+ ["15 Aug 2026","Wanderers ZA 1","Groen Geel 146 · Wanderers 90","Won"],
+ ["22 Aug 2026","Wanderers ZA 1","Groen Geel 81/0 · Wanderers 79","Won"]
+]}};
 function renderTeam(key){
  const data=seasonData[key], wins=data.matches.filter(m=>m[3]==="Won").length, losses=data.matches.length-wins;
   document.getElementById('overview-season').textContent="2026 • "+data.competition;
